@@ -72,7 +72,7 @@ public class TesteCatalogo {
 						
 						List<Filme> filmes = controller.listaDeFilmes();
 						
-						System.out.print("\n| ID | TÍTULO | DIRETORES | NOTA | DURAÇÃO | ANO | GENÊROS | Nr-VOTOS | WWW |");
+						System.out.print("| ID | TÍTULO | DIRETORES | NOTA | DURAÇÃO | ANO | GENÊROS | Nr-VOTOS | WWW |\n");
 						for(Filme f : filmes) {
 							System.out.print(" [ "+ f.getId()		 +" ] ");
 							System.out.print(f.getTitulo()	 );
@@ -88,8 +88,92 @@ public class TesteCatalogo {
 						
 						break;
 					}
-					case "3": {}
-					case "4": {}
+					case "3": {
+						System.out.println("\n===ATUALIZANDO FILMES===");
+						System.out.println("\n===FILMES DISPONÍVEIS===");
+						
+					
+						List<Filme> filmes = controller.listaDeFilmes();
+						
+						System.out.println("\n| ID | TÍTULO |");
+						for(Filme f : filmes) {
+							System.out.print(" [ "+ f.getId()		 +" ] ");
+							System.out.print(f.getTitulo()	 );
+							System.out.print("\n");
+						}
+						System.out.println("\n===ESCOLHA UMA OPÇÃO===");
+						
+						//Capturando a opção de filme do usuário
+						int id = Integer.parseInt(scanner.nextLine().trim());
+						
+						//Procure na lista
+						Filme selecionado = null;
+						for(Filme f : filmes) {
+							if(f.getId() == id) {
+								selecionado = f;
+								break;
+							}
+						}
+						
+						//Se o filme selecionado estiver null sai do menu
+						if(selecionado == null) {
+							System.out.println("\n FILME NÃO ENCONTRADO!");
+							break;
+						}
+						
+						//Realizando a alteração no atributo título no objeto selecionado
+						System.out.println("\n Novo Título: ");
+						selecionado.setTitulo(scanner.nextLine());
+						
+						if(controller.atualizaFilme(id, selecionado) == 1) {
+							System.out.println("\n FILME ATUALIZADO COM SUCESSO!!");
+						}else {
+							System.out.println("\n NENHUM FILME FOI ATUALIZADO!!");
+						}
+						
+						break;
+					}
+					case "4": {
+						
+						System.out.println("\n===EXCLUIR FILME===");
+						
+						List<Filme> filmes = controller.listaDeFilmes();
+						
+						System.out.println("\n| ID | TÍTULO |");
+						for(Filme f : filmes) {
+							System.out.print(" [ "+ f.getId()		 +" ] ");
+							System.out.print(f.getTitulo()	 );
+							System.out.print("\n");
+						}
+						
+						System.out.println("\n===SELECIONE O ID DO FILME QUE DESEJA EXCLUIR===");
+						//Capturando a opção de filme do usuário
+						int id = Integer.parseInt(scanner.nextLine().trim());
+						
+						//Procure na lista
+						Filme selecionado = null;
+						for(Filme f : filmes) {
+							if(f.getId() == id) {
+								selecionado = f;
+								break;
+							}
+						}
+						
+						//Se o filme selecionado estiver null sai do menu
+						if(selecionado == null) {
+							System.out.println("\n FILME NÃO ENCONTRADO!");
+							break;
+						}
+						
+						if(controller.excluirFilme(id) == 1) {
+							System.out.println("\n FILME EXCLUÍDO COM SUCESSO!");
+						}else {
+							System.out.println("\n NENHUM FILME FOI EXCLUÍDO!");
+						}
+						
+						break;
+						
+					}
 					case "0": {
 						scanner.close();
 						return;

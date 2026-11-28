@@ -14,7 +14,7 @@ public class Conexao {
 		
 		String url 		= "jdbc:mysql://localhost:3306/imdb";
 		String usuario 	= "root";
-		String senha	= "impacta1";
+		String senha	= "root";
 		
 		try {
 			con = DriverManager.getConnection(url,usuario,senha);
